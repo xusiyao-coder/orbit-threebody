@@ -1,0 +1,9 @@
+{
+  "type": "object",
+  "additionalProperties": false,
+  "properties": {
+    "verdict": {"type": "string", "enum": ["PASS", "REVISE"]},
+    "report": {"type": "string"}
+  },
+  "required": ["verdict", "report"]
+}

@@ -1,0 +1,103 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+  <meta name="theme-color" content="#090b10">
+  <title>Orbit · 三体协作台</title>
+  <link rel="icon" href="orbit.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="style.css">
+  <script defer src="icons.js"></script>
+  <script defer src="team.js"></script>
+  <script defer src="sky.js"></script>
+  <script defer src="sample-catalog.js"></script>
+  <script defer src="selector.js"></script>
+  <script defer src="attachments.js"></script>
+  <script defer src="app.js"></script>
+</head>
+<body>
+  <header class="topbar">
+    <div class="page headin">
+      <a class="brand" href="#desk" aria-label="Orbit 协作台"><img src="orbit.svg" width="36" height="36" alt="">Orbit</a>
+      <nav>
+        <a id="deskLink" href="#desk" class="on"><i data-i="dashboard"></i>协作台</a>
+        <a id="historyLink" href="#history"><i data-i="history"></i>任务历史</a>
+      </nav>
+      <div class="headerActions">
+        <button class="connection" id="connect"><span class="dot"></span><span id="linkState">本地预览</span></button>
+        <span class="separator"></span>
+        <button class="ic" id="settings" aria-label="模型与连接设置" title="模型与连接设置"><i data-i="settings"></i></button>
+        <button class="btn primary" id="create"><i data-i="plus"></i>新建任务</button>
+      </div>
+    </div>
+  </header>
+  <main class="page" id="desk">
+    <div class="overview">
+      <div class="mission">
+        <div class="titleLine"><h1 id="taskName"></h1><span id="taskState" class="badge"></span></div>
+        <div class="meta" id="taskMeta"></div>
+      </div>
+      <div class="taskActions" id="taskActions"></div>
+    </div>
+    <div id="issue" hidden></div>
+    <div class="workspace">
+      <section class="panel stage" id="stage" aria-label="协作可视化">
+        <div id="universe">
+          <canvas id="sky" aria-label="规划、执行与监督模型围绕共同中心运行的动态轨道"></canvas>
+          <div id="bodies"></div>
+        </div>
+        <div class="spaceTop">
+          <div class="switcher">
+            <button class="on" id="orbits"><i data-i="orbit"></i>轨道视图</button>
+            <button id="processes"><i data-i="list"></i>进程列表</button>
+          </div>
+          <button class="ic glass" id="wide" aria-label="放大视图" title="放大视图"><i data-i="expand"></i></button>
+        </div>
+        <div id="table" hidden></div>
+        <div class="spaceBottom">
+          <div class="glass grouped playback">
+            <button id="motion" title="暂停环绕" aria-label="暂停环绕"><i data-i="pauseFill"></i></button>
+            <span></span><button id="speed" title="环绕速度" aria-label="环绕速度">1× <i data-i="down"></i></button>
+          </div>
+          <div class="glass grouped">
+            <button id="minus" title="缩小" aria-label="缩小"><i data-i="minus"></i></button>
+            <button id="fit" title="重置视图" aria-label="重置视图"><i data-i="focus"></i></button>
+            <button id="plus" title="放大" aria-label="放大"><i data-i="plus"></i></button>
+          </div>
+        </div>
+      </section>
+      <section class="panel steps">
+        <div class="stepHead">
+          <div class="row"><h2>任务进度</h2><div id="progressText"></div></div>
+          <div id="progress"></div>
+        </div>
+        <div id="timeline" aria-label="任务步骤"></div>
+      </section>
+    </div>
+    <section class="panel console" id="console" aria-label="运行详情">
+      <div class="consoleTop">
+        <div class="tabs">
+          <button data-tab="log" class="on"><i data-i="terminal"></i>实时日志</button>
+          <button data-tab="files"><i data-i="file"></i>文件变更<span class="count" id="fileCount">0</span></button>
+          <button data-tab="results"><i data-i="box"></i>任务产出</button>
+        </div>
+        <div class="logActions">
+          <button id="filter">全部智能体<i data-i="down"></i></button>
+          <span class="separator"></span>
+          <button class="ic" id="follow" aria-label="自动跟随" title="关闭自动跟随"><i data-i="follow"></i></button>
+          <button class="ic" id="download" aria-label="下载日志" title="下载日志"><i data-i="download"></i></button>
+          <button class="ic" id="expandLog" aria-label="展开面板" title="展开面板"><i data-i="expand"></i></button>
+        </div>
+      </div>
+      <div id="content" tabindex="0"></div>
+    </section>
+  </main>
+  <main id="history" class="page" hidden>
+    <div class="overview"><h1>任务历史</h1><div class="search"><i data-i="search"></i><input id="search" aria-label="搜索任务" placeholder="搜索任务"></div></div>
+    <div id="records" class="panel"></div>
+  </main>
+  <div id="menu" hidden></div>
+  <dialog id="dialog"></dialog>
+  <div id="notice" role="status" hidden></div>
+</body>
+</html>

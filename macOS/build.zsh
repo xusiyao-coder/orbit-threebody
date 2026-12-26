@@ -1,0 +1,20 @@
+#!/bin/zsh
+# Rebuild the local Mac launcher. The web app and data stay in the Orbit project.
+set -euo pipefail
+macdir="${0:A:h}"
+project="${macdir:h}"
+out="${project:h}"
+work="${out:h}/work"
+contents="$out/三体协作.app/Contents"
+mkdir -p "$work/Orbit.iconset" "$work/swift-cache" "$contents/MacOS" "$contents/Resources"
+target="$(uname -m)-apple-macos14.0"
+swiftc -swift-version 5 -module-cache-path "$work/swift-cache" -target "$target" -O "$macdir/main.swift" -o "$work/OrbitDesktop"
+swiftc -module-cache-path "$work/swift-cache" -target "$target" "$macdir/Icon.swift" -o "$work/make-icon"
+"$work/make-icon" "$work/Orbit.iconset"
+iconutil -c icns -o "$work/Orbit.icns" "$work/Orbit.iconset"
+cp "$macdir/Info.plist" "$contents/Info.plist"
+plutil -insert OrbitProject -string "$project" "$contents/Info.plist"
+cp "$work/OrbitDesktop" "$contents/MacOS/OrbitDesktop"
+cp "$work/Orbit.icns" "$contents/Resources/Orbit.icns"
+codesign --force --sign - --timestamp=none "$out/三体协作.app"
+codesign --verify --strict --verbose=1 "$out/三体协作.app"
