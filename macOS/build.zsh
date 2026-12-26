@@ -3,8 +3,8 @@
 set -euo pipefail
 macdir="${0:A:h}"
 project="${macdir:h}"
-out="${project:h}"
-work="${out:h}/work"
+out="$project/dist"
+work="$project/.build"
 contents="$out/三体协作.app/Contents"
 mkdir -p "$work/Orbit.iconset" "$work/swift-cache" "$contents/MacOS" "$contents/Resources"
 target="$(uname -m)-apple-macos14.0"
